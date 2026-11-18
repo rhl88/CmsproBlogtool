@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" aria-label="博客工具">
+  <circle cx="60" cy="60" r="56" fill="#8b5cf6"/>
+  <circle cx="60" cy="60" r="46" fill="#ffffff"/>
+  <!-- 扳手 -->
+  <path d="M78 34 A15 15 0 0 0 60 52 L38 74 A8 8 0 1 0 48 84 L70 62 A15 15 0 0 0 78 34 Z"
+        fill="none" stroke="#8b5cf6" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="73" cy="41" r="5" fill="#8b5cf6"/>
+  <!-- 螺帽 -->
+  <path d="M40 84 L34 90 M46 90 L40 84" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,161 @@
+{
+    "id": "cmspro.blogtool",
+    "name": "博客工具",
+    "description": "独立博客站长工具箱。以工具注册表为核心的可扩展框架，按分类收录各类站长实用工具，支持站内工具与外部工具链接两种形态，记录使用次数。内置友链检测、RSS 检测与 Markdown 编辑器等工具。",
+    "version": "1.0.0",
+    "author": "CmsPro",
+    "icon": "fa fa-wrench",
+    "type": "content",
+    "require": {
+        "php": ">=8.3",
+        "cmspro": ">=5.0.0"
+    },
+    "dependencies": {
+        "app_ids": [
+            "cmspro.blogread"
+        ],
+        "versions": []
+    },
+    "providers": [
+        "ServiceProvider"
+    ],
+    "hooks": "Hooks",
+    "install": "Install",
+    "menus": [
+        {
+            "title": "博客工具",
+            "icon": "fa fa-wrench",
+            "path": "/admin/cmspro/blogtool",
+            "code": "admin_cmspro_blogtool",
+            "order": 91,
+            "children": [
+                {
+                    "title": "工具管理",
+                    "icon": "fa fa-cogs",
+                    "path": "/admin/cmspro/blogtool/tools",
+                    "code": "admin_cmspro_blogtool_tools",
+                    "order": 1
+                },
+                {
+                    "title": "分类管理",
+                    "icon": "fa fa-folder",
+                    "path": "/admin/cmspro/blogtool/categories",
+                    "code": "admin_cmspro_blogtool_categories",
+                    "order": 2
+                },
+                {
+                    "title": "使用记录",
+                    "icon": "fa fa-history",
+                    "path": "/admin/cmspro/blogtool/logs",
+                    "code": "admin_cmspro_blogtool_logs",
+                    "order": 3
+                },
+                {
+                    "title": "设置",
+                    "icon": "fa fa-cog",
+                    "path": "/admin/cmspro/blogtool/settings",
+                    "code": "admin_cmspro_blogtool_settings",
+                    "order": 4
+                }
+            ]
+        }
+    ],
+    "home_menus": [
+        { "code": "blogtool_home", "title": "博客工具", "path": "/", "order": 1 }
+    ],
+    "home_routes": {
+        "/tools": "博客工具首页",
+        "/tools/{slug}": "工具使用页"
+    },
+    "config_groups": [
+        {
+            "name": "blogtool",
+            "title": "工具频道设置",
+            "items": [
+                {
+                    "name": "channel_title",
+                    "title": "频道标题",
+                    "type": "text",
+                    "value": "博客工具",
+                    "tips": "频道标题，显示在页头与浏览器标签"
+                },
+                {
+                    "name": "channel_subtitle",
+                    "title": "频道副标题",
+                    "type": "text",
+                    "value": "给独立博客站长的小工具集合",
+                    "tips": "频道副标题，显示在页面顶部说明区"
+                },
+                {
+                    "name": "enable_log",
+                    "title": "记录使用日志",
+                    "type": "switch",
+                    "value": "1",
+                    "tips": "开启后记录工具使用次数与来源 IP，便于分析工具热度"
+                },
+                {
+                    "name": "check_timeout",
+                    "title": "检测超时（秒）",
+                    "type": "number",
+                    "value": "10",
+                    "tips": "友链检测、RSS 检测等工具请求目标站点时的超时时间，建议 5-20"
+                },
+                {
+                    "name": "check_user_agent",
+                    "title": "检测 User-Agent",
+                    "type": "text",
+                    "value": "Blog123Tool/1.0 (site-checker; +https://blog123.cn)",
+                    "tips": "检测类工具请求外部站点时的标识，便于对方站长识别来源"
+                }
+            ]
+        },
+        {
+            "name": "access_settings",
+            "title": "访问设置",
+            "items": [
+                {
+                    "name": "access_mode",
+                    "title": "访问模式",
+                    "type": "select",
+                    "value": "path",
+                    "options": [
+                        {
+                            "label": "路径前缀",
+                            "value": "path"
+                        },
+                        {
+                            "label": "子域名绑定",
+                            "value": "domain"
+                        }
+                    ],
+                    "tips": "本应用不提供根路径模式：主域名根路径由博客联盟占用。路径前缀模式通过 /tools/ 访问；子域名模式需先配置绑定域名。切换后需刷新路由缓存"
+                },
+                {
+                    "name": "access_domain",
+                    "title": "绑定域名",
+                    "type": "text",
+                    "value": "",
+                    "tips": "子域名模式下生效，支持多域名绑定，以英文逗号分隔，如 tool.blog123.cn。需在 DNS 中添加解析并在 .env 中设置 SESSION_DOMAIN=.blog123.cn"
+                },
+                {
+                    "name": "access_path",
+                    "title": "路径前缀",
+                    "type": "text",
+                    "value": "tools",
+                    "tips": "路径前缀模式下生效，如设置为 tools 则通过 /tools/ 访问。仅限字母数字和短横线"
+                }
+            ]
+        }
+    ],
+    "permissions": [
+        {
+            "code": "cmspro.blogtool.manage",
+            "name": "博客工具管理"
+        },
+        {
+            "code": "cmspro.blogtool.settings",
+            "name": "博客工具设置"
+        }
+    ],
+    "runtime_files": []
+}
